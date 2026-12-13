@@ -170,7 +170,7 @@ def sheets_html(t):
 
 def template_card(t, heading="h3"):
     return (f'<a class="ticket" href="{link(t["slug"] + "/")}">'
-            f'<span class="thumb"><img src="{link(t["slug"] + "/preview.png")}" width="600" height="776" '
+            f'<span class="thumb"><img src="{link(t["slug"] + "/preview.png")}" width="600" height="777" '
             f'alt="" loading="lazy"></span>'
             f'<span class="body"><span class="no">No. {t["no"]}</span>'
             f'<{heading}>{esc(t["name"])}</{heading}><p>{esc(t["card"])}</p>'
