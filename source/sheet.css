@@ -1,0 +1,96 @@
+/* Paper sheets. The same markup is the on-screen preview, the printed page and the PDF.
+   One .page is one US Letter sheet (8.5 x 11 in). Content stays 0.4 in or more inside the edge. */
+.sheets{--p-ink:#141215;--p-line:#2a272c;--p-soft:#6d6770;--p-hair:#c6c1c9;--p-mark:#981e41}
+.page{box-sizing:border-box;width:8.5in;height:11in;padding:.4in;margin:0 auto 28px;background:#fff;color:var(--p-ink);
+  font:9.5pt/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left;
+  display:flex;flex-direction:column;overflow:hidden;position:relative;
+  box-shadow:0 1px 2px rgba(20,10,15,.10),0 10px 30px rgba(20,10,15,.12)}
+.page *{box-sizing:border-box}
+.page p{margin:0;max-width:none}
+
+/* Text styles */
+.kick{font:700 7pt/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--p-mark)}
+.ttl{font:700 17pt/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;margin-top:.03in}
+.hint{font-size:7pt;line-height:1.3;color:var(--p-soft)}
+.page .sh{display:flex;align-items:baseline;justify-content:space-between;gap:.1in;
+  font:700 7.2pt/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--p-mark);
+  border-bottom:.75pt solid var(--p-hair);padding-bottom:.05in;margin:.11in 0 0}
+.page .sh span{font:400 6.8pt/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--p-soft)}
+
+/* Write-in fields: a small label and a long rule to write on */
+.row{display:flex;gap:.16in;align-items:flex-end}
+.row>*{flex:1 1 0;min-width:0}
+.row>.s{flex:0 0 1in}
+.row>.xs{flex:0 0 1.05in}
+.row>.l{flex:2 1 0}
+.fl{display:flex;align-items:flex-end;gap:.06in;height:.32in}
+.fl.t{height:.27in}
+.fl>b,.lbl{font-size:6.6pt;line-height:1;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--p-soft);white-space:nowrap;padding-bottom:.035in}
+.fl>i{flex:1 1 auto;min-width:.3in;align-self:stretch;border-bottom:.75pt solid var(--p-line)}
+.ln{height:.3in;border-bottom:.75pt solid var(--p-line)}
+.ln.t{height:.25in;border-bottom-color:var(--p-hair)}
+
+/* Checkbox groups */
+.cbs{display:flex;flex-wrap:wrap;align-items:center;gap:.03in .13in;min-height:.27in;padding-top:.04in;font-size:8.4pt}
+.cbs>.lbl{padding-bottom:0;margin-right:-.03in}
+.cb{white-space:nowrap}
+.cb::before{content:"";display:inline-block;width:8.5pt;height:8.5pt;border:.8pt solid var(--p-line);border-radius:1.5pt;margin-right:3.5pt;vertical-align:-1.6pt}
+.cb.w::after{content:"";display:inline-block;width:.75in;border-bottom:.75pt solid var(--p-line);margin-left:3pt}
+
+/* Ticket number: blank line to write or stamp a number */
+.no{display:flex;align-items:flex-end;gap:.07in;font:700 12pt/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.no>i{width:1.55in;height:.36in;border-bottom:1.3pt solid var(--p-ink)}
+.no.sm>i{width:1.2in;height:.3in}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:.15in}
+
+/* Tables */
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th{font-size:6.4pt;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--p-soft);text-align:left;padding:.04in .05in .03in;border-bottom:.75pt solid var(--p-line)}
+.tbl td{height:.3in;padding:0 .05in;border-bottom:.75pt solid var(--p-hair);font-size:8pt;vertical-align:middle}
+.tbl td+td,.tbl th+th{border-left:.5pt solid var(--p-hair)}
+.tbl td.rl{font-size:6.6pt;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--p-soft)}
+.tbl .cbs{min-height:0;padding:0;gap:.02in .08in;font-size:7.6pt}
+
+/* Boxes */
+.box{border:.75pt solid var(--p-line);border-radius:3pt;padding:.06in .08in}
+.amts{display:flex;gap:.12in;margin-top:.08in}
+.amts>.box{flex:1 1 0;height:.46in;display:flex;flex-direction:column;justify-content:space-between}
+.sig{display:flex;gap:.2in;align-items:flex-end;margin-top:.06in}
+.sig>.fl{height:.42in}
+.sketch{border:.75pt solid var(--p-hair);border-radius:3pt;padding:.05in .06in;display:flex;flex-direction:column}
+.sketch svg{flex:1 1 auto;width:100%;height:auto}
+
+/* Cut lines */
+.cut-v{border-left:1pt dashed var(--p-soft);position:relative}
+.cut-v::before{content:"\2702";position:absolute;top:-.02in;left:-.075in;font-size:9pt;line-height:1;color:var(--p-soft);background:#fff;transform:rotate(-90deg)}
+.cut-h{height:0;border-top:1pt dashed var(--p-soft);position:relative}
+.cut-h::before{content:"\2702";position:absolute;left:0;top:-.075in;font-size:9pt;line-height:1;color:var(--p-soft);background:#fff;padding-right:2pt}
+
+/* Envelope sheet: two half-letter labels. The cut line is at the middle of the page (5.5 in). */
+.page.env{padding:0}
+.env .half{height:5.5in;padding:.4in .4in .22in;display:flex}
+.env .half+.half{padding:.22in .4in .4in}
+.env .half:first-child{border-bottom:1pt dashed var(--p-soft);position:relative}
+.env .half:first-child::after{content:"\2702  cut";position:absolute;left:.4in;bottom:-.07in;font-size:7.5pt;line-height:1;color:var(--p-soft);background:#fff;padding-right:3pt}
+.label{display:flex;width:100%;gap:0}
+.label .shop{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;padding-right:.17in}
+.label .stub{flex:0 0 2.05in;display:flex;flex-direction:column;justify-content:space-between;padding-left:.17in}
+
+/* Ticket sheet: three two-part tickets */
+.page.tks{justify-content:space-between}
+.tk{display:flex;height:3.2in}
+.tk .shop{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;padding-right:.17in}
+.tk .stub{flex:0 0 2.15in;display:flex;flex-direction:column;justify-content:space-between;padding-left:.17in}
+.tks .cut-h{margin:0}
+
+/* Intake form: slightly shorter rows so one item, its stones and the terms fit on page 1 */
+.page.form .fl{height:.285in}
+.page.form .ln{height:.27in}
+.page.form .ln.t{height:.25in}
+.page.form .tbl td{height:.28in}
+.page.form .cbs{min-height:.25in}
+.page.form .grow{flex:1 1 auto}
+.page.form .end{margin-top:auto}
+.cols{display:flex;gap:.18in}
+.cols>*{flex:1 1 0;min-width:0}
+.cols>.side{flex:0 0 2.35in}

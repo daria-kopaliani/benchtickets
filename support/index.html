@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench support: Jewelry Repair Tickets app</title>
+<meta name="description" content="Help for the Bench jewelry repair ticket app: backup and restore, moving to a new iPhone, Restore Purchases, printing receipts, labels and the free templates.">
+<link rel="canonical" href="https://daria-kopaliani.github.io/benchtickets/support/">
+<meta name="theme-color" content="#efedf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141116" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bench: Jewelry Repair Tickets">
+<meta property="og:title" content="Bench support: Jewelry Repair Tickets app">
+<meta property="og:description" content="Help for the Bench jewelry repair ticket app: backup and restore, moving to a new iPhone, Restore Purchases, printing receipts, labels and the free templates.">
+<meta property="og:url" content="https://daria-kopaliani.github.io/benchtickets/support/">
+<meta property="og:image" content="https://daria-kopaliani.github.io/benchtickets/assets/app-ticket.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/benchtickets/favicon.svg" type="image/svg+xml">
+<style>
+/* Bench site. System fonts only. Garnet accent from the app's asset catalog. */
+:root{color-scheme:light dark;
+  --bg:#efedf0;--surface:#fff;--sunk:#f7f5f7;--ink:#211d24;--muted:#5d5763;--rule:#d9d4dc;--perf:#bdb5c1;
+  --accent:#981e41;--accent-ink:#fff;--accent-soft:#f5e5ea;--focus:#981e41;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141116;--surface:#1f1b22;--sunk:#19161b;--ink:#f1ecf0;--muted:#aea6b1;--rule:#37313b;--perf:#4d4552;
+  --accent:#e1607a;--accent-ink:#1b0d12;--accent-soft:#3a1d27;--focus:#e1607a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+a{color:var(--accent);text-underline-offset:.16em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--round);line-height:1.2;letter-spacing:-.01em}
+h1{font-size:clamp(30px,6vw,46px);margin:.1em 0 .35em}
+h2{font-size:clamp(22px,3.6vw,28px);margin:1.8em 0 .5em}
+h3{font-size:19px;margin:1.4em 0 .3em}
+p,li{max-width:68ch}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);color:var(--ink);padding:8px 12px;z-index:9}
+.skip:focus{left:12px;top:12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+/* Header: brand on the left, short nav on the right */
+.site-header{border-bottom:1px solid var(--rule);background:var(--surface)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand svg{flex:0 0 auto}
+.brand b{font:700 21px/1 var(--round)}
+.brand small{display:block;font:600 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.site-header nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px}
+.site-header nav a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.site-header nav a:hover,.site-header nav a[aria-current=page]{border-bottom-color:var(--accent)}
+
+main{display:block;padding:28px 0 56px}
+.kicker{font:700 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
+.lead{font-size:clamp(18px,2.4vw,20px);color:var(--ink)}
+.muted{color:var(--muted)}
+.note{font-size:15px;color:var(--muted)}
+
+/* Home hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding:16px 0 8px}
+.hero figure{margin:0;justify-self:center;max-width:290px}
+.hero img{display:block;border-radius:34px;border:1px solid var(--rule);box-shadow:0 18px 50px rgba(40,10,20,.18)}
+.hero figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* App Store call to action */
+.store{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:22px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:12px 22px;font:600 17px/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.soon{display:inline-flex;align-items:center;gap:10px;border:1.5px dashed var(--perf);border-radius:999px;padding:10px 18px;font-weight:600;color:var(--ink);background:var(--surface)}
+.soon::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
+/* Feature list: numbered like a ticket book */
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.steps li{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:18px 18px 16px;max-width:none}
+.steps li::before{content:attr(data-n);display:block;font:700 13px/1 var(--mono);letter-spacing:.12em;color:var(--accent);margin-bottom:8px}
+.steps h3{margin:0 0 4px;font-size:18px}
+.steps p{margin:0;color:var(--muted);font-size:16px}
+
+/* Ticket cards with a perforated stub */
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:18px}
+.ticket{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:16px;color:var(--ink);text-decoration:none;overflow:hidden}
+.ticket:hover{border-color:var(--accent)}
+.ticket .thumb{background:var(--sunk);border-bottom:2px dashed var(--perf);padding:18px 18px 0;display:flex;justify-content:center}
+.ticket .thumb img{display:block;width:72%;border-radius:4px 4px 0 0;box-shadow:0 4px 18px rgba(30,10,20,.14)}
+.ticket .body{padding:14px 18px 18px}
+.ticket .no{font:700 12px/1 var(--mono);letter-spacing:.12em;color:var(--accent)}
+.ticket h3{margin:6px 0 4px;font-size:19px}
+.ticket p{margin:0;color:var(--muted);font-size:15.5px}
+.ticket .go{display:inline-block;margin-top:10px;font-weight:600;color:var(--accent)}
+
+/* Template page */
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 26px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:0 0 22px;list-style:none;font:600 13px/1.4 var(--mono);color:var(--muted);letter-spacing:.04em}
+.preview{margin:0 0 10px;padding:26px 0 6px;background:var(--sunk);border:1px solid var(--rule);border-radius:18px;overflow-x:auto}
+.preview figcaption{font-size:14px;color:var(--muted);text-align:center;padding:0 16px 16px}
+.guide{max-width:760px}
+.guide ol,.guide ul{padding-left:1.3em}
+.guide li{margin:.35em 0}
+.cta{margin:36px 0 0;background:var(--surface);border:1px solid var(--rule);border-left:5px solid var(--accent);border-radius:14px;padding:20px 22px}
+.cta h2{margin-top:0;font-size:22px}
+.cta .store{margin-bottom:0}
+.more{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;list-style:none}
+
+/* Support and privacy */
+.qa{max-width:760px}
+.qa h2{font-size:21px;margin-top:1.6em}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;margin:18px 0}
+
+.site-footer{border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;padding-top:18px;padding-bottom:28px}
+.site-footer a{color:var(--muted)}
+
+/* The sheet preview scales down to fit narrow screens; print and PDF use full size. */
+@media (max-width:900px){.page{zoom:.8}}
+@media (max-width:720px){.page{zoom:.62}}
+@media (max-width:580px){.page{zoom:.5}}
+@media (max-width:480px){.page{zoom:.43}}
+@media (max-width:400px){.page{zoom:.38}}
+@media (max-width:360px){.page{zoom:.35}}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:24px}.hero figure{max-width:240px}}
+
+@page{size:letter;margin:0}
+@media print{
+  body{background:#fff;color:#000}
+  .site-header,.site-footer,.screen-only,.skip{display:none!important}
+  main,.wrap{padding:0;margin:0;max-width:none}
+  .preview{border:0;border-radius:0;padding:0;margin:0;background:none;overflow:visible}
+  .page{zoom:1;margin:0;box-shadow:none;break-after:page}
+  .page:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/benchtickets/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="var(--accent)" d="M10 12h44a6 6 0 0 1 6 6v8a6 6 0 0 0 0 12v8a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6v-8a6 6 0 0 0 0-12v-8a6 6 0 0 1 6-6z"/><path d="M42 16v32" stroke="var(--surface)" stroke-width="2.5" stroke-dasharray="4 3.5"/><path d="M15 24h20M15 32h20M15 40h13" stroke="var(--surface)" stroke-width="4" stroke-linecap="round"/></svg><span><b>Bench</b><small>Jewelry repair tickets</small></span></a>
+<nav aria-label="Site"><a href="/benchtickets/#templates">Templates</a><a href="/benchtickets/support/" aria-current="page">Support</a><a href="/benchtickets/privacy/">Privacy</a></nav>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>Support</h1>
+<p class="lead">Help for Bench: Jewelry Repair Tickets. Email <a href="mailto:daria.kopaliani@gmail.com">daria.kopaliani@gmail.com</a> if your question is not here.</p>
+<div class="qa">
+<h2>How do I set up my shop?</h2>
+<p>On first launch, enter your shop name, phone and address, a ticket number prefix, the take-in terms that print on
+every claim receipt, and your list of usual services. You can change all of it later: tap the shop button at the top
+left of the repair board to open <strong>Shop settings</strong>.</p>
+
+<h2>How do I take in a repair?</h2>
+<p>Tap <strong>Take in</strong> on the repair board. Pick or add the customer, add each item with its photos and the
+work requested, then ask the customer to sign. Bench gives the ticket its number. A take-in that you discard does not
+use a free ticket.</p>
+
+<h2>How do I print the claim receipt or the envelope label?</h2>
+<p>Open the ticket and tap the print button at the top right. Choose <strong>Claim receipt</strong> (US Letter) or
+<strong>Envelope label</strong> (4 × 6 in), then tap <strong>Print</strong> for AirPrint or <strong>Share</strong>
+to save or send the PDF.</p>
+
+<h2>How do I open a ticket from its QR code?</h2>
+<p>Tap the scan button at the top right of the repair board and point the camera at the QR code on a receipt or an
+envelope label. You can also type the ticket number.</p>
+
+<h2>How do I back up and restore?</h2>
+<p>Open <strong>Shop settings</strong> and tap <strong>Create backup file</strong>. Save the file to Files or send it
+with AirDrop. One file holds every ticket, customer and photo, and your list of services.</p>
+<p>To restore, open <strong>Shop settings</strong>, tap <strong>Restore from backup</strong> and choose the file.
+A restore replaces every ticket, customer and photo on this iPhone with the backup.</p>
+
+<h2>How do I move Bench to a new iPhone?</h2>
+<ol>
+<li>On the old iPhone, create a backup file and save it to Files (for example iCloud Drive) or send it with AirDrop.</li>
+<li>On the new iPhone, install Bench, open <strong>Shop settings</strong> and tap <strong>Restore from backup</strong>.</li>
+<li>If you bought Bench Unlimited, tap <strong>Restore Purchases</strong> on the new iPhone.</li>
+</ol>
+
+<h2>How do I restore my purchase?</h2>
+<p>Open <strong>Shop settings</strong> and tap <strong>Restore Purchases</strong>. The paywall also has a
+<strong>Restore Purchases</strong> button. Use the same Apple Account that made the purchase.</p>
+
+<h2>What happens after the three free tickets?</h2>
+<p>You can still open, finish, collect, print and export every ticket you have. Only a new take-in asks for
+Bench Unlimited, a one-time in-app purchase.</p>
+
+<h2>How do I print the free paper templates?</h2>
+<p>Open the <a href="/benchtickets/jewelry-repair-envelope-template/">envelope template</a>, the
+<a href="/benchtickets/jewelry-repair-intake-form/">intake form</a> or the <a href="/benchtickets/jewelry-repair-ticket/">repair ticket</a>.
+Download the PDF, or tap <strong>Print this page</strong>. Print at <strong>Actual size (100%)</strong> on US Letter paper.
+On A4 paper, choose <strong>Fit to page</strong>.</p>
+
+<h2>Contact</h2>
+<div class="card">
+<p style="margin-top:0">Email <a href="mailto:daria.kopaliani@gmail.com">daria.kopaliani@gmail.com</a>. Tell us your iPhone model, your iOS version and the steps that cause the problem.</p>
+<p style="margin-bottom:0" class="muted">Please do not send customer names, customer photos or backup files.</p>
+</div>
+</div>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<span>Bench: Jewelry Repair Tickets, an iPhone app by Daria Kopaliani.</span>
+<a href="/benchtickets/support/">Support</a><a href="/benchtickets/privacy/">Privacy</a><span>Updated 2026-12-13</span>
+</div></footer>
+</body>
+</html>
