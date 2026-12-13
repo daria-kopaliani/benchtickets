@@ -32,8 +32,8 @@ TEMPLATES = [
         "name": "Jewelry repair envelope template",
         "no": "01",
         "title": "Free Jewelry Repair Envelope Template (Printable PDF)",
-        "description": "Free printable jewelry repair envelope template: two envelope labels per US Letter sheet, "
-                       "each with a numbered customer claim stub, condition checkboxes and blank amount fields.",
+        "description": "Free printable jewelry repair envelope template: two labels per US Letter sheet, each with "
+                       "a numbered claim stub, condition boxes and blank amount fields.",
         "card": "Two envelope labels per sheet, each with a numbered claim stub for the customer.",
         "facts": ["PDF · 1 page · US Letter", "2 labels per sheet", "Free, no sign-up"],
         "sheets": [("env", ["envelope-label", "envelope-label"])],
@@ -43,8 +43,8 @@ TEMPLATES = [
         "name": "Jewelry repair intake form",
         "no": "02",
         "title": "Free Jewelry Repair Intake Form (Printable PDF)",
-        "description": "Free printable jewelry repair intake form: customer, item, metal and karat, hallmark, stones "
-                       "and their condition, ring size, engraving, work requested, terms and customer signature.",
+        "description": "Free printable jewelry repair intake form: item, metal and karat, hallmark, stones and "
+                       "condition, ring size, work requested, terms and customer signature.",
         "card": "A two-page take-in form: item, metal, stones and condition, work, terms and signature.",
         "facts": ["PDF · 2 pages · US Letter", "Item, stones, condition", "Free, no sign-up"],
         "sheets": [("form", ["intake-1"]), ("form", ["intake-2"])],
@@ -55,7 +55,7 @@ TEMPLATES = [
         "no": "03",
         "title": "Free Jewelry Repair Ticket Template with Claim Stub (PDF)",
         "description": "Free printable jewelry repair ticket: three two-part claim tickets per US Letter sheet, "
-                       "a shop copy and a customer tear-off stub with the same ticket number.",
+                       "a shop copy and a customer tear-off stub with the same number.",
         "card": "Three two-part tickets per sheet: a shop copy and a customer stub with the same number.",
         "facts": ["PDF · 1 page · US Letter", "3 tickets per sheet", "Free, no sign-up"],
         "sheets": [("tks", ["ticket", "cut", "ticket", "cut", "ticket"])],
@@ -203,7 +203,9 @@ and ask the customer to sign the label. Then the label records the condition bef
 <li>Print the PDF at <strong>Actual size (100%)</strong> on US Letter paper. Each sheet gives two labels.</li>
 <li>Cut along the dashed line across the middle. Then cut off each claim stub.</li>
 <li>Write or stamp the same number on the label and on its stub. A numbering stamp keeps the numbers in order.</li>
-<li>Fill in the label with the customer. Put the piece in a small coin envelope or a zip bag, and tape or staple the label to it.
+<li>Fill in the label with the customer. After you cut off the stub, the shop copy is about 6 × 5.5 in.
+Tape or staple it to a 6 × 9 in envelope or a zip bag of a similar size. For a 3.5 × 6.5 in coin envelope,
+fold the shop copy in half across its height (to about 6 × 2.75 in) and staple it on.
 You can also print on half-sheet adhesive labels (8.5 × 5.5 in).</li>
 <li>Give the stub to the customer, and ask for it at pickup.</li>
 </ol>
@@ -367,8 +369,8 @@ Scan it with the iPhone camera in Bench to open that ticket, or type the number.
 files that you keep. Read the <a href="{link('privacy/')}">privacy policy</a>, or get help on the
 <a href="{link('support/')}">support page</a>.</p>"""
     return page("", "Bench: Jewelry Repair Tickets for iPhone",
-                "Take in jewelry repairs on iPhone with dated photos and a customer signature, print claim receipts "
-                "and envelope labels with QR codes, and track every job. Free printable repair templates.",
+                "Take in jewelry repairs on iPhone with dated photos and a signature, print claim receipts and "
+                "envelope labels with QR codes. Free printable templates.",
                 body, current=None)
 
 
@@ -397,14 +399,19 @@ envelope label. You can also type the ticket number.</p>
 
 <h2>How do I back up and restore?</h2>
 <p>Open <strong>Shop settings</strong> and tap <strong>Create backup file</strong>. Save the file to Files or send it
-with AirDrop. One file holds every ticket, customer and photo, and your list of services.</p>
-<p>To restore, open <strong>Shop settings</strong>, tap <strong>Restore from backup</strong> and choose the file.
-A restore replaces every ticket, customer and photo on this iPhone with the backup.</p>
+with AirDrop. One file holds your shop details and take-in terms, your list of services, and every ticket, customer
+and photo.</p>
+<p>On an iPhone that is already set up, open <strong>Shop settings</strong>, tap <strong>Restore from backup</strong>
+and choose the file. After you confirm, the backup replaces every record on this iPhone, including the shop details
+and terms.</p>
+<p>After a new install or a reinstall, you do not need to set up the shop first. On the first screen,
+<strong>Welcome to Bench</strong>, tap <strong>Restore from a backup file</strong> and choose the file.</p>
 
 <h2>How do I move Bench to a new iPhone?</h2>
 <ol>
 <li>On the old iPhone, create a backup file and save it to Files (for example iCloud Drive) or send it with AirDrop.</li>
-<li>On the new iPhone, install Bench, open <strong>Shop settings</strong> and tap <strong>Restore from backup</strong>.</li>
+<li>On the new iPhone, install and open Bench. On the first screen, <strong>Welcome to Bench</strong>, tap
+<strong>Restore from a backup file</strong> and choose the file. You do not need to enter your shop first.</li>
 <li>If you bought Bench Unlimited, tap <strong>Restore Purchases</strong> on the new iPhone.</li>
 </ol>
 
@@ -430,7 +437,7 @@ On A4 paper, choose <strong>Fit to page</strong>.</p>
 </div>"""
     return page("support/", "Bench support: Jewelry Repair Tickets app",
                 "Help for the Bench jewelry repair ticket app: backup and restore, moving to a new iPhone, "
-                "Restore Purchases, printing receipts, labels and the free templates.",
+                "Restore Purchases, printing receipts, labels and templates.",
                 body, current="support")
 
 
@@ -445,8 +452,10 @@ receive your records.</p>
 or a computer) can include them, as your device settings decide.</p>
 
 <h2>Camera and photos</h2>
-<p>Bench uses the camera only when you photograph a piece at take-in or scan the QR code on a ticket. You can also
-choose photos with the system photo picker. The photos stay in Bench on your iPhone.</p>
+<p>Bench uses the camera only when you photograph a piece or scan the QR code on a ticket. You can add photos at
+take-in, or later when you edit an item on a ticket that is not collected. You can also choose photos with the system
+photo picker; Bench reads the capture date in the photo file to stamp it on the photo. The photos stay in Bench on
+your iPhone.</p>
 
 <h2>Files and messages you share</h2>
 <p>A backup is one file that you create and keep. You choose where receipts, labels, pickup messages and backup files
@@ -464,7 +473,7 @@ GitHub can keep standard server logs, as the GitHub Privacy Statement describes.
 <p>Email <a href="mailto:{CONTACT}">{CONTACT}</a>. Please do not send customer records.</p>
 </div>"""
     return page("privacy/", "Bench privacy policy",
-                "Bench collects no data. Repair records and photos stay on your iPhone, backups are files you control, "
+                "Bench collects no data. Records and photos stay on your iPhone, backups are files you control, "
                 "and Apple processes purchases. This site sets no cookies.",
                 body, current="privacy")
 
