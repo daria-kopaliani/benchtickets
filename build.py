@@ -14,14 +14,20 @@ import html
 import os
 import re
 import sys
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "source")
 BASE_URL = "https://daria-kopaliani.github.io/benchtickets"
 BASE = "/benchtickets"  # path prefix on GitHub Pages; every internal link uses it
 
-# The App Store link. Keep it None until release; then set the full URL (with its campaign token).
-APP_STORE_URL = None
+# The App Store (release day). Each call to action links to APP_STORE_URL with the provider token and the
+# page's own campaign token (App Analytics then shows installs per page). Every page also gets the Smart App
+# Banner. Set APP_STORE_URL = None to go back to "Coming soon to the App Store" with no link and no banner.
+APP_ID = "6846767369"
+APP_STORE_URL = f"https://apps.apple.com/app/apple-store/id{APP_ID}"
+PT_TOKEN = "129414583"  # App Store Connect provider token; public, it is part of every campaign link
+HOME_CAMPAIGN = "bt-home"
 
 CONTACT = "daria.kopaliani@gmail.com"
 UPDATED = "2026-12-14"          # footer date and sitemap lastmod of the site pages
@@ -31,6 +37,7 @@ APP_NAME = "Bench: Jewelry Repair Tickets"
 TEMPLATES = [
     {
         "slug": "jewelry-repair-envelope-template",
+        "campaign": "bt-envelope",
         "name": "Jewelry repair envelope template",
         "no": "01",
         "title": "Free Jewelry Repair Envelope Template (Printable PDF)",
@@ -42,6 +49,7 @@ TEMPLATES = [
     },
     {
         "slug": "jewelry-repair-intake-form",
+        "campaign": "bt-intake",
         "name": "Jewelry repair intake form",
         "no": "02",
         "title": "Free Jewelry Repair Intake Form (Printable PDF)",
@@ -53,6 +61,7 @@ TEMPLATES = [
     },
     {
         "slug": "jewelry-repair-ticket",
+        "campaign": "bt-ticket",
         "name": "Jewelry repair ticket",
         "no": "03",
         "title": "Free Jewelry Repair Ticket Template with Claim Stub (PDF)",
@@ -64,6 +73,7 @@ TEMPLATES = [
     },
     {
         "slug": "jewelry-repair-price-list",
+        "campaign": "bt-price-list",
         "name": "Jewelry repair price list",
         "no": "04",
         "title": "Jewelry Repair Price List Template (Free Printable PDF)",
@@ -75,6 +85,7 @@ TEMPLATES = [
     },
     {
         "slug": "jewelry-repair-log",
+        "campaign": "bt-log",
         "name": "Jewelry repair log",
         "no": "05",
         "title": "Jewelry Repair Log Template: Free Printable Take-In Log Sheet",
@@ -86,6 +97,7 @@ TEMPLATES = [
     },
     {
         "slug": "jewelry-repair-tracking-sheet",
+        "campaign": "bt-tracking",
         "name": "Jewelry repair tracking sheet",
         "no": "06",
         "title": "Jewelry Repair Tracker: Free Printable Repair Tracking Sheet",
@@ -135,11 +147,17 @@ def link(path=""):
     return f"{BASE}/{path}"
 
 
-def cta(where="page"):
-    """The one App Store call to action. Without APP_STORE_URL it shows a short 'coming soon' note, no link."""
+def store_link(campaign):
+    """App Store campaign link: provider token, this page's campaign token, mt=8 (apps)."""
+    return f"{APP_STORE_URL}?{urllib.parse.urlencode({'pt': PT_TOKEN, 'ct': campaign, 'mt': '8'})}"
+
+
+def cta(campaign):
+    """The one App Store call to action, with the page's campaign token.
+    Without APP_STORE_URL it shows a short 'coming soon' note, no link."""
     if APP_STORE_URL:
-        return (f'<p class="store"><a class="btn" href="{esc(APP_STORE_URL)}">'
-                f'Download Bench on the App Store</a></p>')
+        return (f'<p class="store"><a class="btn" href="{esc(store_link(campaign))}">'
+                f'Download on the App Store</a></p>')
     return '<p class="store"><span class="soon">Coming soon to the App Store</span></p>'
 
 
@@ -155,13 +173,14 @@ def page(path, title, description, body, current=None, og_image="assets/app-tick
         cur = ' aria-current="page"' if key == current else ""
         nav.append(f'<a href="{href}"{cur}>{label}</a>')
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
+    banner = f'<meta name="apple-itunes-app" content="app-id={APP_ID}">\n' if APP_STORE_URL else ""  # Smart App Banner
     canon = "" if noindex else f'<link rel="canonical" href="{esc(canonical)}">\n'
     doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title>
+{banner}<title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 {robots}{canon}<meta name="theme-color" content="#efedf0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141116" media="(prefers-color-scheme: dark)">
@@ -456,7 +475,7 @@ def template_page(t):
 <aside class="cta screen-only" aria-label="The Bench app">
 <h2>Rather fill it in on your iPhone?</h2>
 <p>{esc(g["cta"])}</p>
-{cta()}
+{cta(t["campaign"])}
 </aside>
 <nav class="screen-only" aria-label="More templates">
 <h2>More free templates</h2>
@@ -474,7 +493,7 @@ def home():
 <h1>Jewelry repair tickets on your iPhone</h1>
 <p class="lead">Bench replaces paper repair envelopes. Take in a piece with dated photos and the customer's signature,
 print the claim receipt and the envelope label, and follow every job on one repair board.</p>
-{cta("home")}
+{cta(HOME_CAMPAIGN)}
 <p class="note">Three take-in tickets are free. Bench Unlimited, a one-time in-app purchase, unlocks new take-ins.
 Your existing tickets always stay open, printable and exportable.</p>
 </div>

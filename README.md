@@ -29,8 +29,11 @@ the generator never removes files.
 
 ## App Store link
 
-`APP_STORE_URL` in `build.py` is `None` until release. Then the pages say "Coming soon to the App Store"
-with no link. Set the URL, run `python3 build.py`, and commit the result.
+In `build.py`, `APP_STORE_URL`, `APP_ID` and `PT_TOKEN` make each call to action an App Store campaign link,
+`https://apps.apple.com/app/apple-store/id<APP_ID>?pt=<PT_TOKEN>&ct=<campaign>&mt=8`, with one campaign
+token per page (`HOME_CAMPAIGN` and `campaign` in each template), so App Analytics shows installs per page.
+Every page also has the Smart App Banner (`<meta name="apple-itunes-app" content="app-id=...">`).
+Set `APP_STORE_URL = None` to go back to "Coming soon to the App Store" with no link and no banner.
 
 ## Images
 
