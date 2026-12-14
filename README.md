@@ -19,8 +19,13 @@ A second run gives no diff. The PDFs need Google Chrome or Chromium (headless `-
 | `source/sheets/*.html`, `source/sheet.css` | the printable sheets on each template page |
 | `make_pdfs.py` | `<template>/<template>.pdf` (US Letter) and `<template>/preview.png` |
 
-The three template pages are `jewelry-repair-envelope-template/`, `jewelry-repair-intake-form/` and
-`jewelry-repair-ticket/`. Each page prints only its sheets (print CSS), and each PDF is that print.
+The six template pages are `jewelry-repair-envelope-template/`, `jewelry-repair-intake-form/`,
+`jewelry-repair-ticket/`, `jewelry-repair-price-list/`, `jewelry-repair-log/` and
+`jewelry-repair-tracking-sheet/`. Each page prints only its sheets (print CSS), and each PDF is that print.
+In a sheet source, `<!--repeat N-->...<!--/repeat-->` repeats a table row N times.
+
+`google068d58def222c602.html` and `BingSiteAuth.xml` are search-engine verification files. Keep them;
+the generator never removes files.
 
 ## App Store link
 
