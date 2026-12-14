@@ -12,6 +12,7 @@ A second run gives no diff.
 """
 import html
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -23,7 +24,8 @@ BASE = "/benchtickets"  # path prefix on GitHub Pages; every internal link uses 
 APP_STORE_URL = None
 
 CONTACT = "daria.kopaliani@gmail.com"
-UPDATED = "2026-12-13"
+UPDATED = "2026-12-14"          # footer date and sitemap lastmod of the site pages
+PRIVACY_UPDATED = "2026-12-13"  # change only when the privacy policy text changes
 APP_NAME = "Bench: Jewelry Repair Tickets"
 
 TEMPLATES = [
@@ -60,6 +62,39 @@ TEMPLATES = [
         "facts": ["PDF · 1 page · US Letter", "3 tickets per sheet", "Free, no sign-up"],
         "sheets": [("tks", ["ticket", "cut", "ticket", "cut", "ticket"])],
     },
+    {
+        "slug": "jewelry-repair-price-list",
+        "name": "Jewelry repair price list",
+        "no": "04",
+        "title": "Jewelry Repair Price List Template (Free Printable PDF)",
+        "description": "Free printable jewelry repair price list template: common repairs with blank price, days "
+                       "and notes fields, for the counter or as a trade price list.",
+        "card": "Common repairs with blank price and turnaround fields, to post at the counter.",
+        "facts": ["PDF · 1 page · US Letter", "20 common repairs", "Free, no sign-up"],
+        "sheets": [("grid", ["price-list"])],
+    },
+    {
+        "slug": "jewelry-repair-log",
+        "name": "Jewelry repair log",
+        "no": "05",
+        "title": "Jewelry Repair Log Template: Free Printable Take-In Log Sheet",
+        "description": "Free printable jewelry repair log template: a take-in log sheet with one line per repair: "
+                       "date, ticket number, customer, item, work, promised date, status.",
+        "card": "One line per take-in: date, ticket number, customer, item, work, promised date and status.",
+        "facts": ["PDF · 1 page · US Letter", "30 lines per page", "Free, no sign-up"],
+        "sheets": [("grid", ["take-in-log"])],
+    },
+    {
+        "slug": "jewelry-repair-tracking-sheet",
+        "name": "Jewelry repair tracking sheet",
+        "no": "06",
+        "title": "Jewelry Repair Tracker: Free Printable Repair Tracking Sheet",
+        "description": "Free printable jewelry repair tracker: a repair tracking sheet with one row per ticket and "
+                       "a column for each step, from received to collected.",
+        "card": "One row per ticket and a column for each step, from received to collected.",
+        "facts": ["PDF · 1 page · US Letter", "28 rows, 6 steps", "Free, no sign-up"],
+        "sheets": [("grid", ["tracking-sheet"])],
+    },
 ]
 
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
@@ -82,6 +117,12 @@ def read(*parts):
         return f.read()
 
 
+def expand(fragment):
+    """Repeat the markup between <!--repeat N--> and <!--/repeat-->, N times (table rows on the list sheets)."""
+    return re.sub(r"<!--repeat (\d+)-->(.*?)<!--/repeat-->",
+                  lambda m: "\n    ".join([m.group(2)] * int(m.group(1))), fragment, flags=re.S)
+
+
 def write(rel, text):
     target = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(target), exist_ok=True)
@@ -102,7 +143,9 @@ def cta(where="page"):
     return '<p class="store"><span class="soon">Coming soon to the App Store</span></p>'
 
 
-def page(path, title, description, body, current=None, og_image="assets/app-ticket.jpg", noindex=False):
+def page(path, title, description, body, current=None, og_image="assets/app-ticket.jpg", noindex=False,
+         updated=UPDATED):
+    """Writes one page. Returns (canonical URL, date) for the sitemap."""
     canonical = f"{BASE_URL}/{path}"
     css = read("site.css") + read("sheet.css") if "class=\"sheets\"" in body else read("site.css")
     nav = []
@@ -144,13 +187,13 @@ def page(path, title, description, body, current=None, og_image="assets/app-tick
 </div></main>
 <footer class="site-footer"><div class="wrap">
 <span>{esc(APP_NAME)}, an iPhone app by Daria Kopaliani.</span>
-<a href="{link('support/')}">Support</a><a href="{link('privacy/')}">Privacy</a><span>Updated {UPDATED}</span>
+<a href="{link('support/')}">Support</a><a href="{link('privacy/')}">Privacy</a><span>Updated {updated}</span>
 </div></footer>
 </body>
 </html>
 """
     write(os.path.join(path, "index.html") if not path.endswith(".html") else path, doc)
-    return canonical
+    return canonical, updated
 
 
 def sheets_html(t):
@@ -161,11 +204,16 @@ def sheets_html(t):
             if part == "cut":
                 inner.append('<div class="cut-h" aria-hidden="true"></div>')
             elif kind == "env":
-                inner.append(f'<div class="half">\n{read("sheets", part + ".html")}</div>')
+                inner.append(f'<div class="half">\n{expand(read("sheets", part + ".html"))}</div>')
             else:
-                inner.append(read("sheets", part + ".html"))
+                inner.append(expand(read("sheets", part + ".html")))
         pages.append(f'<div class="page {kind}">\n' + "\n".join(inner) + "</div>")
     return '<div class="sheets">\n' + "\n".join(pages) + "\n</div>"
+
+
+def template_list():
+    """One <li> link per template, in site order (support page and 404 page)."""
+    return "\n".join(f'<li><a href="{link(t["slug"] + "/")}">{esc(t["name"])}</a></li>' for t in TEMPLATES)
 
 
 def template_card(t, heading="h3"):
@@ -279,13 +327,111 @@ with the ticket, or the <a href="{envelope}">envelope template</a> for a label w
         "cta": "Bench gives every ticket its number for you, prints a claim receipt for the customer and an envelope "
                "label for the shop, and opens the ticket when you scan its QR code.",
     },
+    "jewelry-repair-price-list": {
+        "lead": "A printed price list answers the first question at the counter and keeps every quote the same. "
+                "This free template lists 20 common jewelry repairs with blank fields for the price, the usual "
+                "number of days and notes, so you write your own prices and post the sheet at the counter.",
+        "caption": "The printed sheet: common repairs, with blank columns for notes, days and price.",
+        "guide": """
+<h2>What to put on a jewelry repair price list</h2>
+<ul>
+<li><strong>One line per common repair:</strong> ring sizing, prong retip and rebuild, stone tightening and setting,
+chain solder, clasp replacement, restringing, polish and clean, plating, engraving, watch battery and band links.</li>
+<li><strong>Your price for each line.</strong> Write "from" before it when the metal, the size or the number of stones
+changes the work.</li>
+<li><strong>The usual turnaround in days</strong>, so the counter can give a promised date at once.</li>
+<li><strong>Notes for the work that changes the price:</strong> platinum, white gold, hollow or antique pieces,
+many small stones.</li>
+</ul>
+<h2>How to use this template</h2>
+<ol>
+<li>Print the PDF at <strong>Actual size (100%)</strong> on US Letter paper.</li>
+<li>Write your price and the usual number of days on each line. Leave a line blank if you quote that repair at the counter.</li>
+<li>Use the lines under "Other services" for your own work.</li>
+<li>Write the date at the top, so staff know which list is current. Print a new sheet when your prices change.</li>
+<li>Keep one copy at the counter and one at the bench.</li>
+</ol>
+<h2>Retail and trade price lists</h2>
+<p>A trade shop can use the same sheet as a wholesale jewelry repair price list for the stores it works for: write the
+trade prices and the turnaround you can promise. A store can use it to compare the trade price with its own counter price.</p>
+<p>Agree each estimate with the customer before work starts, and record it on the
+<a href="{intake}">intake form</a> or the <a href="{ticket}">repair ticket</a>.</p>
+""",
+        "cta": "Bench keeps your list of services in the app. Each take-in picks services from the list, and a later "
+               "change to the list does not alter tickets you already issued.",
+    },
+    "jewelry-repair-log": {
+        "lead": "A take-in log is one line per repair, in the order the pieces came in. It shows every job the "
+                "counter accepted, even when an envelope or a ticket goes missing. This free log sheet has "
+                "30 lines on each US Letter page.",
+        "caption": "The printed sheet: one line per take-in, with a status column and a key.",
+        "guide": """
+<h2>What a jewelry repair log records</h2>
+<ul>
+<li><strong>Date and ticket number</strong> of each take-in, in number order.</li>
+<li><strong>Customer and phone</strong>, so you can call when the piece is ready.</li>
+<li><strong>Item and work requested</strong>, in a few words.</li>
+<li><strong>Promised date</strong>, to see which jobs are due.</li>
+<li><strong>Status:</strong> one letter that you update as the job moves.</li>
+<li><strong>Collected:</strong> the date and the initials of the person who gave the piece back.</li>
+</ul>
+<h2>How to use this log</h2>
+<ol>
+<li>Print the PDF at <strong>Actual size (100%)</strong> on US Letter paper. Keep the pages in a binder at the counter
+as your repair log book.</li>
+<li>Write one line at every take-in, in ticket number order.</li>
+<li>Update the status letter as the job moves: R received, A waiting for approval, B at the bench, S sent out,
+Y ready, C collected.</li>
+<li>When the customer collects the piece, write the date and your initials.</li>
+<li>At the end of each day, check that every ticket number has a line and an envelope.</li>
+</ol>
+<h2>Log, envelope and ticket together</h2>
+<p>Use the same number on the log line, the <a href="{envelope}">repair envelope</a> and the customer's
+<a href="{ticket}">claim ticket</a>. To see every open job by step, use the
+<a href="{tracker}">repair tracking sheet</a>.</p>
+""",
+        "cta": "Bench keeps this log for you: every take-in gets the next ticket number, and you can search by "
+               "customer, phone, ticket number or item, and see each customer's history.",
+    },
+    "jewelry-repair-tracking-sheet": {
+        "lead": "A repair tracking sheet shows where every job is at a glance. Each row is one ticket, and each "
+                "column is one step, from received to collected. This free sheet uses the same six steps as the "
+                "Bench repair board.",
+        "caption": "The printed sheet: one row per ticket, one column per step.",
+        "guide": """
+<h2>The six steps</h2>
+<ol>
+<li><strong>Received:</strong> the piece came in at the counter.</li>
+<li><strong>Waiting for approval:</strong> the estimate changed, and you wait for the customer to agree.</li>
+<li><strong>At the bench:</strong> the work is in progress.</li>
+<li><strong>Sent out:</strong> the piece is with a trade shop or the manufacturer. Write where it went.</li>
+<li><strong>Ready:</strong> the work is done and the customer knows.</li>
+<li><strong>Collected:</strong> the customer has the piece back.</li>
+</ol>
+<h2>How to use this tracking sheet</h2>
+<ol>
+<li>Print the PDF at <strong>Actual size (100%)</strong> on US Letter paper. Pin it near the bench or keep it on a clipboard.</li>
+<li>Add a row at take-in: ticket number, customer and item, promised date.</li>
+<li>When the job reaches a step, write the date in that step's column.</li>
+<li>Check the promised dates every morning. Circle a promised date that has passed while the job is still open.</li>
+<li>Start a new sheet each week, and copy the open jobs to it.</li>
+</ol>
+<h2>When a job is sent out</h2>
+<p>Write the trade shop or manufacturer and the date in the "Sent out" column. Then anyone at the counter can tell the
+customer where the piece is. Keep one line per take-in in the <a href="{log}">repair log</a>, and agree prices from
+your <a href="{pricelist}">repair price list</a>.</p>
+""",
+        "cta": "Bench is this tracker on your iPhone: the repair board shows each ticket's step, overdue promised "
+               "dates stand out, and a sent-out ticket shows where the piece is.",
+    },
 }
 
 
 def template_page(t):
     g = GUIDES[t["slug"]]
     links = {"ticket": link("jewelry-repair-ticket/"), "intake": link("jewelry-repair-intake-form/"),
-             "envelope": link("jewelry-repair-envelope-template/")}
+             "envelope": link("jewelry-repair-envelope-template/"), "pricelist": link("jewelry-repair-price-list/"),
+             "log": link("jewelry-repair-log/"), "tracker": link("jewelry-repair-tracking-sheet/")}
     guide = g["guide"]
     for key, href in links.items():
         guide = guide.replace("{" + key + "}", href)
@@ -339,8 +485,8 @@ Your existing tickets always stay open, printable and exportable.</p>
 </section>
 
 <h2 id="templates">Free printable jewelry repair templates</h2>
-<p>Still on paper? Print these free templates. They record the same details that Bench records, with blank
-number lines for your own ticket numbers and blank amount fields.</p>
+<p>Still on paper? Print these free templates. They follow the same steps as Bench, from take-in to pickup,
+with blank number lines for your own ticket numbers and blank amount fields.</p>
 <div class="tickets">
 {cards}
 </div>
@@ -424,9 +570,11 @@ and terms.</p>
 Bench Unlimited, a one-time in-app purchase.</p>
 
 <h2>How do I print the free paper templates?</h2>
-<p>Open the <a href="{link('jewelry-repair-envelope-template/')}">envelope template</a>, the
-<a href="{link('jewelry-repair-intake-form/')}">intake form</a> or the <a href="{link('jewelry-repair-ticket/')}">repair ticket</a>.
-Download the PDF, or tap <strong>Print this page</strong>. Print at <strong>Actual size (100%)</strong> on US Letter paper.
+<p>Open a template page:</p>
+<ul>
+{template_list()}
+</ul>
+<p>Download the PDF, or tap <strong>Print this page</strong>. Print at <strong>Actual size (100%)</strong> on US Letter paper.
 On A4 paper, choose <strong>Fit to page</strong>.</p>
 
 <h2>Contact</h2>
@@ -443,7 +591,7 @@ On A4 paper, choose <strong>Fit to page</strong>.</p>
 
 def privacy():
     body = f"""<h1>Privacy policy</h1>
-<p class="muted">Updated {UPDATED}.</p>
+<p class="muted">Updated {PRIVACY_UPDATED}.</p>
 <div class="qa">
 <h2>The app</h2>
 <p>{esc(APP_NAME)} collects no data. It has no account, no advertising and no analytics. The developer does not
@@ -475,7 +623,7 @@ GitHub can keep standard server logs, as the GitHub Privacy Statement describes.
     return page("privacy/", "Bench privacy policy",
                 "Bench collects no data. Records and photos stay on your iPhone, backups are files you control, "
                 "and Apple processes purchases. This site sets no cookies.",
-                body, current="privacy")
+                body, current="privacy", updated=PRIVACY_UPDATED)
 
 
 def not_found():
@@ -484,9 +632,7 @@ def not_found():
 <p class="lead">The page moved or never existed. Try one of these:</p>
 <ul>
 <li><a href="{link()}">Bench home</a></li>
-<li><a href="{link('jewelry-repair-envelope-template/')}">Jewelry repair envelope template</a></li>
-<li><a href="{link('jewelry-repair-intake-form/')}">Jewelry repair intake form</a></li>
-<li><a href="{link('jewelry-repair-ticket/')}">Jewelry repair ticket</a></li>
+{template_list()}
 <li><a href="{link('support/')}">Support</a></li>
 </ul>"""
     page("404.html", "Page not found · Bench", "This page does not exist on the Bench site.", body, noindex=True)
@@ -499,7 +645,7 @@ def main():
     not_found()
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sitemap += [f"  <url><loc>{esc(u)}</loc><lastmod>{UPDATED}</lastmod></url>" for u in urls]
+    sitemap += [f"  <url><loc>{esc(u)}</loc><lastmod>{d}</lastmod></url>" for u, d in urls]
     sitemap.append("</urlset>")
     write("sitemap.xml", "\n".join(sitemap) + "\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
