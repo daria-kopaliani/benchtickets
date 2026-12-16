@@ -30,8 +30,8 @@ PT_TOKEN = "129414583"  # App Store Connect provider token; public, it is part o
 HOME_CAMPAIGN = "bt-home"
 
 CONTACT = "daria.kopaliani@gmail.com"
-UPDATED = "2026-12-14"          # footer date and sitemap lastmod of the site pages
-PRIVACY_UPDATED = "2026-12-13"  # change only when the privacy policy text changes
+UPDATED = "2026-12-16"          # footer date and sitemap lastmod of the site pages
+PRIVACY_UPDATED = "2026-12-16"  # change only when the privacy policy text changes
 APP_NAME = "Bench: Jewelry Repair Tickets"
 
 TEMPLATES = [
@@ -635,6 +635,8 @@ go: AirPrint, Files, AirDrop, Mail, Messages or another app. After that, the pla
 <h2>This website</h2>
 <p>This site sets no cookies and has no analytics, and it loads no outside scripts or fonts. GitHub Pages hosts it;
 GitHub can keep standard server logs, as the GitHub Privacy Statement describes.</p>
+<p>The App Store links on this site carry a campaign name, so Apple's App Analytics can show the developer how many
+downloads came from each page, as totals.</p>
 
 <h2>Questions</h2>
 <p>Email <a href="mailto:{CONTACT}">{CONTACT}</a>. Please do not send customer records.</p>
